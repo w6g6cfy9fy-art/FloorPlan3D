@@ -21,7 +21,7 @@ export function createCut(stage: Stage, parts: { home: Home }) {
   const wholePlane = plane.clone()
   const now = { height: heightOf(shared.state.view), whole: WHOLE[shared.state.view ?? "outside"] as number }
 
-  const caps = LEVELS.map((level) => {
+  const caps = LEVELS.filter((level) => sections[level].length).map((level) => {
     const tone = new THREE.Color()
     const geometry = mergeGeometries(sections[level].map(({ rect: [x0, x1, z0, z1], color }) => {
       const flat = new THREE.PlaneGeometry((x1 - x0) * CM, (z1 - z0) * CM).rotateX(-Math.PI / 2).translate((wx(x0) + wx(x1)) / 2, 0, (wz(z0) + wz(z1)) / 2)
