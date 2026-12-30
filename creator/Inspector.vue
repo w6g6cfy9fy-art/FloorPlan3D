@@ -346,7 +346,7 @@ function changeDevice(kind: DeviceKind) {
         <template v-if="roof.slopes">
           <NumberField :label="`${t('field.pitch')} (°)`" :model-value="roof.pitch ?? PITCH_OF[roof.slopes]" :min="3" :max="60" @update:model-value="(value) => put(roof!, 'pitch', value)" />
           <NumberField :label="t('roof.overhang')" :model-value="roof.overhang ?? OVERHANG" :min="0" :max="200" @update:model-value="(value) => put(roof!, 'overhang', value)" />
-          <NumberField :label="t('roof.high')" :model-value="roof.high ?? wallHigh" :min="60" :max="600" @update:model-value="(value) => put(roof!, 'high', value === wallHigh ? undefined : value)" />
+          <NumberField :label="t('roof.high')" :model-value="roof.high ?? wallHigh" :min="10" :max="600" @update:model-value="(value) => put(roof!, 'high', value === wallHigh ? undefined : value)" />
         </template>
         <RoofColors :model-value="roof.color ?? COLORS[0]!" @update:model-value="(value) => put(roof!, 'color', value)" />
         <p class="small">{{ t("roof.edges") }}</p>
