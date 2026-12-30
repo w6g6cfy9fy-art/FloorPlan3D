@@ -949,6 +949,7 @@ const arrow = computed(() => {
     </g>
     <g v-if="doc.house?.stairs" data-hit="stairs" :stroke="picked('stairs', '') ? '#fbbf24' : '#e2e8f0'" fill="none" :stroke-width="view.k * 1.3">
       <rect v-bind="box(doc.house.stairs.void)" fill="#0f172a" fill-opacity=".45" />
+      <circle v-if="doc.house.stairs.flights[0]?.spiral" :cx="(doc.house.stairs.void[0] + doc.house.stairs.void[1]) / 2" :cy="(doc.house.stairs.void[2] + doc.house.stairs.void[3]) / 2" :r="Math.min(doc.house.stairs.void[1] - doc.house.stairs.void[0], doc.house.stairs.void[3] - doc.house.stairs.void[2]) / 2" />
       <path :d="arrow" />
     </g>
     <rect v-for="(rect, i) in otherParts" :key="`q${i}`" v-bind="box(rect)" fill="none" stroke="#94a3b8" stroke-opacity=".7" :stroke-width="view.k" :stroke-dasharray="view.k * 5" pointer-events="none" />

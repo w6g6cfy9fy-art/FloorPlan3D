@@ -12,8 +12,8 @@ import type { SeasonLook } from "./season"
 
 const PAVED = [
   ...[...FOOTPRINT, ...PATIO, ...(ENTRY_STEP ? [ENTRY_STEP] : [])].map(([x0, x1, z0, z1]) => [wx(x0!), wx(x1!), wz(z0!), wz(z1!)] as const),
-  ...(GROUNDS.last ? [...GROUNDS.path, [GROUNDS.last[0], GROUNDS.last[1], GROUNDS.last[2], 8] as const] : [[HOUSE_X - 0.53, HOUSE_X + 0.53, 2.5, 7.5] as const]),
-  GROUNDS.own.drive ? [DRIVEWAY[0] - 0.02, DRIVEWAY[1] + 0.02, DRIVE_START, 8] as const : [-4.6, -1.62, 0, 7.5] as const,
+  ...(GROUNDS.last ? [...GROUNDS.path, [GROUNDS.last[0], GROUNDS.last[1], GROUNDS.last[2], 8] as const] : []),
+  ...(GROUNDS.own.drive ? [[DRIVEWAY[0] - 0.02, DRIVEWAY[1] + 0.02, DRIVE_START, 8] as const] : []),
 ]
 const LAWN_OBSTACLES: readonly Obstacle[] = [
   ...TREES.map(([x, z]): Obstacle => [x, z, 0.22]), ...BUSHES,
@@ -93,16 +93,12 @@ export function createLawn(stage: Stage, parts: { yard: YardMemory; season: Seas
   }
   fuse(terrace)
   const slabStone = mat(0xc3c7cc, { bumpMap: plasterBump, bumpScale: 1.5 })
-  const SLABS = 7
-  if (GROUNDS.last) {
-    for (const one of GROUNDS.path) {
-      if (one === GROUNDS.last) mesh(paving(one[0], one[1], one[2], 0.07), slabStone, world, 0, -0.005, 0)
-      else mesh(box(one[1] - one[0], 0.07, one[3] - one[2]), slabStone, world, (one[0] + one[1]) / 2, 0.03 - 0.002 * GROUNDS.path.indexOf(one), (one[2] + one[3]) / 2)
-    }
-  } else for (let i = 0; i < SLABS; i++) mesh(box(1, 0.07, 0.44), slabStone, world, HOUSE_X, 0.03, 3.08 + i * 0.56)
-  if (!GROUNDS.last) mesh(paving(HOUSE_X - 0.5, HOUSE_X + 0.5, 2.86 + SLABS * 0.56, 0.07), slabStone, world, 0, -0.005, 0)
+  for (const one of GROUNDS.path) {
+    if (one === GROUNDS.last) mesh(paving(one[0], one[1], one[2], 0.07), slabStone, world, 0, -0.005, 0)
+    else mesh(box(one[1] - one[0], 0.07, one[3] - one[2]), slabStone, world, (one[0] + one[1]) / 2, 0.03 - 0.002 * GROUNDS.path.indexOf(one), (one[2] + one[3]) / 2)
+  }
 
-  mesh(paving(...DRIVEWAY, DRIVE_START, 0.06), mat(snowy ? DRY : look.paving, { bumpMap: plasterBump, bumpScale: 1.5 }), world, 0, -0.01, 0)
+  if (GROUNDS.own.drive) mesh(paving(...DRIVEWAY, DRIVE_START, 0.06), mat(snowy ? DRY : look.paving, { bumpMap: plasterBump, bumpScale: 1.5 }), world, 0, -0.01, 0)
 
   const coarse = matchMedia("(pointer: coarse)").matches
   const wind = { value: 0 }

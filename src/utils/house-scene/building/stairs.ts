@@ -15,7 +15,28 @@ export function buildStairs({ block }: Solids, parent: THREE.Object3D, { white, 
     mesh(worldUV(geometry, tile), material, parent)
   }
   let number = 0
-  for (const { over: [x0, x1, z0, z1], up, steps, outline, lip } of STAIRS.flights) {
+  for (const { over: [x0, x1, z0, z1], up, steps, outline, lip, spiral, ccw } of STAIRS.flights) {
+    if (spiral) {
+      const [cx, cz] = [(x0 + x1) / 2, (z0 + z1) / 2]
+      const radius = Math.min(x1 - x0, z1 - z0) / 2 - 4
+      const start = { "z-": 90, "x+": 180, "z+": 270, "x-": 0 }[up] * Math.PI / 180
+      const turn = (ccw ? -1 : 1) * (330 * Math.PI / 180) / steps
+      const point = (angle: number, r: number) => [cx + r * Math.cos(angle), cz + r * Math.sin(angle)] as const
+      const helix: THREE.Vector3[] = []
+      for (let i = 0; i < steps; i++) {
+        const at = ++number * rise
+        const from = start + i * turn
+        const wedge = [point(from, 6), point(from, radius), point(from + turn / 2, radius), point(from + turn * 1.08, radius), point(from + turn * 1.08, 6)]
+        slab(wedge, at - 5, at, oak)
+        const [px, pz] = point(from + turn / 2, radius - 3)
+        block([px - 1.2, px + 1.2, pz - 1.2, pz + 1.2], at, at + 92, rail)
+        helix.push(new THREE.Vector3(wx(px), wy(at + 92), wz(pz)))
+      }
+      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix), steps * 6, 2.5 * CM, 8), rail.material, parent)
+      const high = H.upper + 100
+      mesh(new THREE.CylinderGeometry(7 * CM, 7 * CM, high * CM, 20), rail.material, parent, wx(cx), wy(high / 2), wz(cz))
+      continue
+    }
     const [from, to] = up === "x+" ? [x0, x1] : up === "x-" ? [x1, x0] : up === "z+" ? [z0, z1] : [z1, z0]
     const tread = (to - from) / steps
     const [left, right, back, front] = lip ?? [up === "x+" ? 3 : 0, up === "x-" ? 3 : 0, up === "z+" ? 3 : 0, up === "z-" ? 3 : 0]

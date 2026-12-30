@@ -198,6 +198,10 @@ export interface FlightSpec {
   outline?: Point[]
   /** O ile stopnica wystaje w stronę: lewą, prawą, ogrodu i ulicy. Bez wpisu 3 cm z przodu. */
   lip?: readonly [number, number, number, number]
+  /** Schody kręcone wpisane w `over`; `up` wskazuje, z której strony się na nie wchodzi. */
+  spiral?: boolean
+  /** Kręcone w przeciwną stronę. */
+  ccw?: boolean
 }
 export interface StairsSpec {
   flights: FlightSpec[]

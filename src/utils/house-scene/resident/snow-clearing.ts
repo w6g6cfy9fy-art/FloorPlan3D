@@ -25,7 +25,7 @@ export const DRIVE_X = GROUNDS.own.drive ? [0.14, 0.378, 0.616, 0.854].map((shar
 export const DRIVE_END = GROUNDS.own.drive ? DRIVE_X.map((x) => edgeZ(x) - 0.83) : [5.25, 5.6, 5.85, 6.05]
 const DRIVE_FROM = DRIVE_START + 0.02
 const DRIVE_FREE = DRIVE_START + 2.76
-export const PLOWABLE = !GROUNDS.own.drive || (WIDE > 2.7 && Math.min(...DRIVE_END) > DRIVE_FREE + 1.4)
+export const PLOWABLE = GROUNDS.own.drive && (WIDE > 2.7 && Math.min(...DRIVE_END) > DRIVE_FREE + 1.4)
 export const SHOVELABLE = !GROUNDS.last && GROUNDS.exit === HOUSE_X
 
 export const covered = ({ left, depth }: SnowCover) => depth > 0.95 && Math.max(...left) > 0.3

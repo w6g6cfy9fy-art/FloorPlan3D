@@ -251,6 +251,8 @@ function changeDevice(kind: DeviceKind) {
       <template v-else-if="stairs">
         <h2>{{ t("tool.stairs") }}</h2>
         <template v-if="stairs.flights.length === 1">
+          <label class="flex! flex-row! items-center gap-2"><input type="checkbox" class="w-auto!" :checked="!!stairs.flights[0]!.spiral" @change="put(stairs!.flights[0]!, 'spiral', ($event.target as HTMLInputElement).checked || undefined)">{{ t("field.spiral") }}</label>
+          <label v-if="stairs.flights[0]!.spiral" class="flex! flex-row! items-center gap-2"><input type="checkbox" class="w-auto!" :checked="!!stairs.flights[0]!.ccw" @change="put(stairs!.flights[0]!, 'ccw', ($event.target as HTMLInputElement).checked || undefined)">{{ t("field.ccw") }}</label>
           <label>{{ t("field.way") }}<select :value="stairs.flights[0]!.up" @change="put(stairs!.flights[0]!, 'up', text($event) as 'x+')"><option v-for="one in ['z+', 'z-', 'x+', 'x-']" :key="one" :value="one">{{ t(`way.${one}`) }}</option></select></label>
           <NumberField :label="t('field.steps')" :model-value="stairs.flights[0]!.steps" :min="8" :max="24" @update:model-value="(value) => put(stairs!.flights[0]!, 'steps', value)" />
         </template>
