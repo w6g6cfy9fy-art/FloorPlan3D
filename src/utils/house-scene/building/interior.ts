@@ -1,7 +1,7 @@
 import * as THREE from "three"
 import { fuse } from "../fuse"
 import { mat, mesh, type Stage } from "../stage"
-import { CM, FLATS, GLAZED, H, OPENINGS, PIECES, ROOMS, SKIN, overlaps, roomOf, wx, wy, wz, type Rect } from "./plan"
+import { CM, FLATS, GLAZED, H, OPENINGS, PIECES, ROOMS, SKIN, VOID_EDGES, overlaps, roomOf, wx, wy, wz, type Rect } from "./plan"
 import { createLeaves } from "./doors"
 import { createFinishes } from "./finishes"
 import { placeItems } from "./items"
@@ -90,7 +90,8 @@ export function createInterior(stage: Stage, home: THREE.Object3D) {
     const flat = new THREE.PlaneGeometry((x1 - x0) * CM, (z1 - z0) * CM).rotateX(-Math.PI / 2).translate(wx((x0 + x1) / 2), wy(top), wz((z0 + z1) / 2))
     mesh(worldUV(flat, tile), material, interior, 0, 0, 0)
   }
-  for (const { floor, inside, level, base } of ROOMS) for (const rect of inside) {
+  for (const { floor, kind, inside, level, base } of ROOMS) for (const rect of inside) {
+    if (kind === "void") continue
     if (level === "ground") slab(snug(rect), base, FLOORS[floor])
     else block(snug(rect), H.upper - 4, base, FLOORS[floor])
   }
@@ -114,7 +115,7 @@ export function createInterior(stage: Stage, home: THREE.Object3D) {
 
   const looks = createLooks(surface, finishes)
   for (const { level, kind, inside, base } of ROOMS) {
-    if (kind === "garage" || kind === "bathroom") continue
+    if (kind === "garage" || kind === "bathroom" || kind === "void") continue
     for (const [x0, x1, z0, z1] of inside) for (const { rect: [a, b, c, d], opening } of PIECES[level]) {
       if (opening && opening.bottom < base + 9) continue
       const [zs, ze, xs, xe] = [Math.max(z0, c), Math.min(z1, d), Math.max(x0, a), Math.min(x1, b)]
@@ -125,6 +126,10 @@ export function createInterior(stage: Stage, home: THREE.Object3D) {
     }
   }
   buildStairs(solids, interior, { white: plaster, oak: looks.veneer, rail: looks.black, glass, skirting: looks.greige })
+  for (const rect of VOID_EDGES) {
+    solids.block(rect, H.upper, H.upper + 100, glass)
+    solids.block(rect, H.upper + 100, H.upper + 104, looks.black)
+  }
   const leaves = createLeaves(interior, looks, plaster.material)
 
   const trifles = new THREE.Group()

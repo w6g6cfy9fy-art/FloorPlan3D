@@ -190,7 +190,7 @@ function guess(area: number): RoomKind {
 function newRoom(kind: RoomKind, inside: Rect[]) {
   const name = t(`room.${kind}`)
   const floor = { bathroom: "slab", utility: "tile", garage: "concrete" }[kind as string] ?? (ui.level === "upper" ? "oak" : "chevron")
-  const id = freeId(doc.house!, kind === "living" ? "salon" : { hall: "hol", stairs: "hol_gora", kitchen: "kuchnia", dining: "jadalnia", pantry: "spizarnia", bathroom: "lazienka", bedroom: "sypialnia", kid: "pokoj", office: "gabinet", wardrobe: "garderoba", utility: "kotlownia", garage: "garaz" }[kind]!)
+  const id = freeId(doc.house!, kind === "living" ? "salon" : { hall: "hol", stairs: "hol_gora", kitchen: "kuchnia", dining: "jadalnia", pantry: "spizarnia", bathroom: "lazienka", bedroom: "sypialnia", kid: "pokoj", office: "gabinet", wardrobe: "garderoba", utility: "kotlownia", garage: "garaz", void: "pustka" }[kind]!)
   fresh.add(id)
   return { id, name, kind, floor: floor as "oak", inside }
 }
@@ -850,7 +850,7 @@ onBeforeUnmount(() => {
 
 const step = computed(() => (view.k > 2.5 ? 100 : 50))
 const picked = (type: string, id: string) => ui.selected?.type === type && (!("id" in ui.selected) || ui.selected.id === id)
-const COLORS: Partial<Record<RoomKind, string>> = { bathroom: "#1d4b5c", utility: "#3a4252", garage: "#353b45", kitchen: "#5a4a25", living: "#4d3b26", bedroom: "#3a355c", kid: "#4a3455", office: "#26483f", wardrobe: "#403a34" }
+const COLORS: Partial<Record<RoomKind, string>> = { bathroom: "#1d4b5c", utility: "#3a4252", garage: "#353b45", kitchen: "#5a4a25", living: "#4d3b26", bedroom: "#3a355c", kid: "#4a3455", office: "#26483f", wardrobe: "#403a34", void: "#14181f" }
 const drawn = computed(() => (level.value?.openings ?? []).flatMap((one) => {
   const wall = level.value!.walls.find(({ id }) => id === one.wall)
   if (!wall) return []

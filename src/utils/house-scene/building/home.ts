@@ -8,7 +8,7 @@ import { createDoors } from "./doors"
 import { createInterior } from "./interior"
 import { createOpenings } from "./openings"
 import {
-  AREA, CAMERAS, CM, DECKS, DETAILS, FLATS, GLAZED, FRONT_FACE, H, HAS_UPPER, HOLLOW, HOUSE, LEVELS, PANEL, PARTS, PIECES, PITCH, ROOF, roofsOver, SKYLIGHTS, SOFFIT_LAMPS, SOLAR, STAIRS_VOID,
+  AREA, CAMERAS, CM, DECKS, DETAILS, FLATS, GLAZED, FRONT_FACE, H, HAS_UPPER, HOLLOW, HOUSE, LEVELS, PANEL, PARTS, VOIDS, PIECES, PITCH, ROOF, roofsOver, SKYLIGHTS, SOFFIT_LAMPS, SOLAR, STAIRS_VOID,
   WALLS_BOX, floorOf, overAt, overlaps, under, underAt, wx, wy, wz, type Rect,
 } from "./plan"
 import { createSolids, snug, tuckEnds, minus } from "./solids"
@@ -110,7 +110,7 @@ export function createHome(stage: Stage, parts: { season: SeasonLook; windows: W
   const floorHigh = HAS_UPPER ? H.upper - 4 : H.ceiling + 14
   if (!ROOF) {
     const apart = (rects: readonly Rect[]) => rects.reduce<Rect[]>((all, one) => [...all, ...minus(one, all)], [])
-    const holes = STAIRS_VOID ? [STAIRS_VOID] : []
+    const holes = [...(STAIRS_VOID ? [STAIRS_VOID] : []), ...VOIDS]
     for (const level of LEVELS) {
       const own = roofsOver(level).map(({ over }) => over)
       const bare = PIECES[level].flatMap(({ rect, skin }) => (skin ? minus(rect, own) : [rect]))
@@ -128,7 +128,7 @@ export function createHome(stage: Stage, parts: { season: SeasonLook; windows: W
   } else {
     const [x0, x1, z0, z1] = ROOF?.over ?? WALLS_BOX
     const [a, b, c, d] = [Math.max(x0, WALLS_BOX[0]) + 20, Math.min(x1, WALLS_BOX[1]) - 20, Math.max(z0, WALLS_BOX[2]) + 20, Math.min(z1, WALLS_BOX[3]) - 20]
-    const slabs = minus([a, b, c, d], STAIRS_VOID ? [STAIRS_VOID] : []).map((rect) => ({ rect, mesh: block(snug(rect), floorLow, floorHigh, inner) }))
+    const slabs = minus([a, b, c, d], [...(STAIRS_VOID ? [STAIRS_VOID] : []), ...VOIDS]).map((rect) => ({ rect, mesh: block(snug(rect), floorLow, floorHigh, inner) }))
     tuckEnds(slabs, hidden)
   }
   if (ROOF && HAS_UPPER && underAt(ROOF.middle) > H.upperCeiling + 8) {

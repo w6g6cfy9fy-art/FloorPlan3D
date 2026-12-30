@@ -128,7 +128,7 @@ const heatTags = computed(() => ROOMS.flatMap(({ id, name, level }) => {
   return one !== undefined && level === view.value && !room.value && !resting.value ? [{ id, name, visits: `${one}×` }] : []
 }))
 const ROOM_ICONS: Record<RoomKind, string> = {
-  hall: "i-lucide-door-open", stairs: "i-lucide-footprints", living: "i-lucide-sofa", dining: "i-lucide-utensils", kitchen: "i-lucide-cooking-pot", pantry: "i-lucide-package", bathroom: "i-lucide-shower-head",
+  hall: "i-lucide-door-open", stairs: "i-lucide-footprints", living: "i-lucide-sofa", dining: "i-lucide-utensils", kitchen: "i-lucide-cooking-pot", void: "i-lucide-square-dashed", pantry: "i-lucide-package", bathroom: "i-lucide-shower-head",
   bedroom: "i-lucide-bed-double", kid: "i-lucide-bed-single", office: "i-lucide-briefcase", wardrobe: "i-lucide-shirt", utility: "i-lucide-heater", garage: "i-lucide-warehouse",
 }
 const nearby = computed(() => ROOMS.filter((one) => one.level === entered.value?.level && (rooms.value[one.id]?.length || menus.value[one.id]?.length || one.id === room.value))

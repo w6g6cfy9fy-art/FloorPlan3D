@@ -21,7 +21,7 @@ import { axisOf, besides, cornered, cornerOf, freeId, GLAZED, longOf, mainEntryO
 import { COLORS, commit, commitRoads, doc, fence, fresh, level, library, pick, ui } from "./store"
 
 const emit = defineEmits<{ remove: []; rotate: [] }>()
-const ROOMS: RoomKind[] = ["hall", "stairs", "living", "dining", "kitchen", "pantry", "bathroom", "bedroom", "kid", "office", "wardrobe", "utility", "garage"]
+const ROOMS: RoomKind[] = ["hall", "stairs", "living", "dining", "kitchen", "pantry", "bathroom", "bedroom", "kid", "office", "wardrobe", "utility", "garage", "void"]
 const FLOORS: FloorKind[] = ["oak", "chevron", "tile", "slab", "concrete"]
 const KINDS: OpeningSpec["kind"][] = ["window", "sliding", "glass", "door", "gap", "entry", "passage", "garage"]
 const wall = computed(() => (pick.value?.type === "wall" ? pick.value.one : null))

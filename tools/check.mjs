@@ -30,7 +30,7 @@ for (const shelf of ["library", "my-house/library"]) {
 }
 
 const KINDS = ["window", "sliding", "glass", "door", "gap", "entry", "passage", "garage"]
-const ROOM_KINDS = ["hall", "stairs", "living", "dining", "kitchen", "pantry", "bathroom", "bedroom", "kid", "office", "wardrobe", "utility", "garage"]
+const ROOM_KINDS = ["hall", "stairs", "living", "dining", "kitchen", "pantry", "bathroom", "bedroom", "kid", "office", "wardrobe", "utility", "garage", "void"]
 const houses = process.argv.length > 2 ? process.argv.slice(2) : [...readdirSync(join(root, "examples")).filter((one) => one.endsWith(".json")).map((one) => `examples/${one}`), ...(existsSync(join(root, "my-house/house.json")) ? ["my-house/house.json"] : [])]
 for (const path of houses) {
   const found = read(join(root, path))

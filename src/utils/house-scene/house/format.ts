@@ -14,7 +14,7 @@ export type Rect = readonly [x0: number, x1: number, z0: number, z1: number]
 export type Skin = "plaster" | "wood" | "graphite"
 export type FloorKind = "oak" | "chevron" | "tile" | "slab" | "concrete"
 /** Przeznaczenie pokoju: wybiera ikonę, zwykłą lampę i to, co karta w nim pokazuje. */
-export type RoomKind = "hall" | "stairs" | "living" | "dining" | "kitchen" | "pantry" | "bathroom" | "bedroom" | "kid" | "office" | "wardrobe" | "utility" | "garage"
+export type RoomKind = "hall" | "stairs" | "living" | "dining" | "kitchen" | "pantry" | "bathroom" | "bedroom" | "kid" | "office" | "wardrobe" | "utility" | "garage" | "void"
 
 /** Ściana wzdłuż osi, podana linią przez środek. Na końcach sama wydłuża się o pół grubości, więc narożniki się domykają. */
 export interface WallSpec { id: string; from: Point; to: Point; thick: number; outside?: Skin }

@@ -338,6 +338,19 @@ export const DOORWAYS: { door?: string; gap: Rect; along: "x" | "z"; between: re
 export const STAIRS = HOUSE.stairs
 export const STAIRS_VOID = STAIRS?.void
 
+/** Pustki nad parterem: tam antresola nie ma podłogi i widać parter. */
+export const VOIDS: Rect[] = (levelOf("upper")?.rooms ?? []).filter(({ kind }) => kind === "void").flatMap(({ inside }) => inside)
+/** Krawędzie pustek stykające się z podłogą antresoli, jako wąskie prostokąty pod balustradę. */
+export const VOID_EDGES: Rect[] = VOIDS.flatMap(([x0, x1, z0, z1]) =>
+  (levelOf("upper")?.rooms ?? []).filter(({ kind }) => kind !== "void").flatMap(({ inside }) => inside).flatMap(([a, b, c, d]): Rect[] => {
+    const [xs, xe, zs, ze] = [Math.max(x0, a), Math.min(x1, b), Math.max(z0, c), Math.min(z1, d)]
+    if (ze - zs > 4 && Math.abs(b - x0) <= 1) return [[x0 - 4, x0, zs, ze]]
+    if (ze - zs > 4 && Math.abs(a - x1) <= 1) return [[x1, x1 + 4, zs, ze]]
+    if (xe - xs > 4 && Math.abs(d - z0) <= 1) return [[xs, xe, z0 - 4, z0]]
+    if (xe - xs > 4 && Math.abs(c - z1) <= 1) return [[xs, xe, z1, z1 + 4]]
+    return []
+  }))
+
 export interface Door {
   id: string
   name: string

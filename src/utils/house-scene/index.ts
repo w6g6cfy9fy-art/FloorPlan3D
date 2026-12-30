@@ -9,6 +9,7 @@ import { createHome } from "./building/home"
 import { createRooms } from "./building/rooms"
 import { createLamps } from "./building/lamps"
 import { createWindows } from "./building/windows"
+import { createVoidBlur } from "./building/void-blur"
 import { createControls } from "./controls"
 import { createBattery } from "./devices/battery"
 import { createPowerBox } from "./devices/power-box"
@@ -147,9 +148,11 @@ export function createHouseScene(
   let last = performance.now()
   const sharpness = createSharpness(lawn.coarse)
 
+  const voidBlur = createVoidBlur(stage)
   function draw(dt = 1) {
     controls.placeCamera()
     renderer.render(scene, camera)
+    if (shared.state.view === "upper" && !shared.state.room) voidBlur.blur()
     rooms.placeButtons()
     labels.placeLabels(Math.min(1, dt * 5))
   }
@@ -336,6 +339,7 @@ export function createHouseScene(
       stage.textures.forEach((t) => t.dispose())
       stage.environment.dispose()
       stage.glowTexture.dispose()
+      voidBlur.dispose()
       renderer.dispose()
     },
   }
