@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LITE, toggleLite } from "~/utils/house-scene/lite"
 import { config, host } from "../../../app/shims"
 import { useDoorbell } from "~/composables/useDoorbell"
 import { useCalendar } from "~/composables/useCalendar"
@@ -763,7 +764,11 @@ onBeforeUnmount(() => {
         :aria-label="labelsShown ? 'Ukryj liczby przy urządzeniach' : 'Pokaż liczby przy urządzeniach'" :aria-pressed="!labelsShown" @click="toggleLabels()"
       />
       <UButton
-        v-if="!opened && view === 'outside'" icon="i-lucide-rotate-3d" :color="moving ? 'primary' : 'neutral'" variant="ghost" class="rounded-xl"
+        v-if="!opened" icon="i-lucide-zap" :color="LITE ? 'primary' : 'neutral'" variant="ghost" class="rounded-xl"
+        :aria-label="LITE ? 'Wyłącz tryb lekki' : 'Włącz tryb lekki'" :title="LITE ? 'Tryb lekki: włączony' : 'Tryb lekki: wyłączony'" :aria-pressed="LITE" @click="toggleLite()"
+      />
+      <UButton
+        v-if="!opened && view === 'outside' && !LITE" icon="i-lucide-rotate-3d" :color="moving ? 'primary' : 'neutral'" variant="ghost" class="rounded-xl"
         :aria-label="moving ? 'Zatrzymaj ruch planszy' : 'Włącz ruch planszy'" :aria-pressed="moving" @click="toggleMotion()"
       />
       <UButton

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LITE } from "~/utils/house-scene/lite"
 import type { Chore, Covered, HouseScene, SceneCamera, SceneLabel, SceneState, Yard } from "~/utils/house-scene"
 import { seasonOf, type Season } from "~/utils/year-season"
 
@@ -36,7 +37,7 @@ onMounted(async () => {
     const [{ createHouseScene }] = await Promise.all([import("~/utils/house-scene"), known])
     await pause(60)
     if (unmounted || !canvas.value || !frame.value || !props.state) return
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reducedMotion = LITE || matchMedia("(prefers-reduced-motion: reduce)").matches
     scene = createHouseScene(canvas.value, frame.value, props.state, {
       reducedMotion,
       still: props.still,

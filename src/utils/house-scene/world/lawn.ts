@@ -1,6 +1,7 @@
 import * as THREE from "three"
 import { LIBRARY } from "../building/items"
 import { CM, ENTRY_STEP, FOOTPRINT, GROUNDS, H, ITEMS, PATIO, PATIO_TOP, PLAIN_PATIO, placed, TERRACES, wx, wy, wz } from "../building/plan"
+import { LITE } from "../lite"
 import { BUSHES, CAR_SIZE, CAR_X, CAR_Z, DRIVE_START, DRIVEWAY, edgeZ, GATE_POSTS, gateZ, HOUSE_X, ISLAND_RADIUS, ISLAND_Z, SEDAN_X, SEDAN_Z, STATION, TREES, WICKET, WIDER } from "../constants"
 import { SEPTIC } from "../devices/septic"
 import type { YardMemory } from "../resident/yard"
@@ -158,7 +159,7 @@ export function createLawn(stage: Stage, parts: { yard: YardMemory; season: Seas
       )
     }
 
-    const count = Math.round((coarse ? 30000 : 75000) * look.grassShare)
+    const count = LITE ? 0 : Math.round((coarse ? 30000 : 75000) * look.grassShare)
     const blades: { matrix: THREE.Matrix4; color: THREE.Color; mow: [number, number] }[][] = Array.from({ length: FIELDS ** 2 }, () => [])
     const fieldOf = (at: number) => THREE.MathUtils.clamp(Math.floor((at / ISLAND_RADIUS + 1) / 2 * FIELDS), 0, FIELDS - 1)
     const dummy = new THREE.Object3D()
@@ -183,7 +184,7 @@ export function createLawn(stage: Stage, parts: { yard: YardMemory; season: Seas
       i++
     }
     for (const field of blades) {
-      if (!field.length) continue
+      if (LITE || !field.length) continue
       const shape = new THREE.BufferGeometry().setIndex(blade.index)
       for (const [name, attribute] of Object.entries(blade.attributes)) shape.setAttribute(name, attribute)
       if (mowMap) shape.setAttribute("mowAt", new THREE.InstancedBufferAttribute(Float32Array.from(field.flatMap(({ mow }) => mow)), 2))
@@ -197,7 +198,7 @@ export function createLawn(stage: Stage, parts: { yard: YardMemory; season: Seas
       fields.push({ grass, all: field.length })
     }
 
-    if (look.flowers) {
+    if (look.flowers && !LITE) {
       const petal = new THREE.SphereGeometry(0.026, 8, 6)
       const petalMaterial = mat(0xffffff, { roughness: 0.6 })
       const flowers = new THREE.InstancedMesh(petal, petalMaterial, look.flowers)

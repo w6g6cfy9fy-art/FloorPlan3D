@@ -7,6 +7,7 @@ import type { Wicket } from "../building/wicket"
 import type { Stage } from "../stage"
 import type { Household } from "../types"
 import { along, planOuting, there, turnTo, type Outing, type Spot } from "./moves"
+import { LITE } from "../lite"
 import { DEFAULT_PEOPLE, peopleOf, rolesOf } from "../house/people"
 import { createPerson } from "./person"
 
@@ -139,7 +140,7 @@ export function createHousehold(stage: Stage, { car, drivewayGate, wicket }: { c
     }
     const [x, z] = along(route, one.at)
     const [aheadX, aheadZ] = along(route, one.at + (one.home ? -0.05 : 0.05))
-    person.visible = one.at > 0.05
+    person.visible = !LITE && one.at > 0.05
     person.position.set(x, 0, z)
     if (Math.hypot(aheadX - x, aheadZ - z) > 0.01) turnTo(person, Math.atan2(aheadX - x, aheadZ - z), dt)
     person.scale.setScalar(THREE.MathUtils.clamp((route.length - one.at) / 0.22, 0.01, 1))

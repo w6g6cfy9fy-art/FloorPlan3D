@@ -9,6 +9,7 @@ import { createHome } from "./building/home"
 import { createRooms } from "./building/rooms"
 import { createLamps } from "./building/lamps"
 import { createWindows } from "./building/windows"
+import { LITE } from "./lite"
 import { createVoidBlur } from "./building/void-blur"
 import { createControls } from "./controls"
 import { createBattery } from "./devices/battery"
@@ -156,7 +157,7 @@ export function createHouseScene(
     rooms.placeButtons()
     labels.placeLabels(Math.min(1, dt * 5))
   }
-  const density = (mode?: "still") => Math.min(window.devicePixelRatio, 2, Math.sqrt(sharpness.pixels(mode) / Math.max(canvas.clientWidth * canvas.clientHeight, 1)))
+  const density = (mode?: "still") => Math.min(window.devicePixelRatio, LITE ? 1 : 2, Math.sqrt(sharpness.pixels(mode) / Math.max(canvas.clientWidth * canvas.clientHeight, 1)))
   function keepSmooth(gap: number) {
     const moved = controls.moved()
     if (shared.intro < 1) return

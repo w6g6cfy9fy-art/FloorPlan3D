@@ -1,4 +1,5 @@
 import * as THREE from "three"
+import { LITE } from "../lite"
 import type { Stage } from "../stage"
 import { CM, H, VOIDS, wx, wy, wz } from "./plan"
 
@@ -9,7 +10,7 @@ import { CM, H, VOIDS, wx, wy, wz } from "./plan"
 export function createVoidBlur({ renderer, camera, world }: Stage) {
   const size = new THREE.Vector2()
   const uniforms = { uImage: { value: null as THREE.FramebufferTexture | null }, uSize: { value: size }, uRadius: { value: 5 } }
-  const material = new THREE.ShaderMaterial({
+  const soft = new THREE.ShaderMaterial({
     uniforms,
     depthWrite: false,
     blending: THREE.NoBlending,
@@ -29,6 +30,8 @@ export function createVoidBlur({ renderer, camera, world }: Stage) {
         gl_FragColor = sum / 32.0;
       }`,
   })
+  // W trybie lekkim parter jest tylko przyciemniony, bez kopiowania obrazu.
+  const material = LITE ? new THREE.MeshBasicMaterial({ color: 0x0b1020, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }) : soft
   const scene = new THREE.Scene()
   const island = new THREE.Group()
   island.matrixAutoUpdate = false
@@ -41,14 +44,16 @@ export function createVoidBlur({ renderer, camera, world }: Stage) {
 
   function blur() {
     if (!VOIDS.length) return
-    renderer.getDrawingBufferSize(size)
-    let image = uniforms.uImage.value
-    if (!image || image.image.width !== size.x || image.image.height !== size.y) {
-      image?.dispose()
-      image = uniforms.uImage.value = new THREE.FramebufferTexture(size.x, size.y)
+    if (!LITE) {
+      renderer.getDrawingBufferSize(size)
+      let image = uniforms.uImage.value
+      if (!image || image.image.width !== size.x || image.image.height !== size.y) {
+        image?.dispose()
+        image = uniforms.uImage.value = new THREE.FramebufferTexture(size.x, size.y)
+      }
+      uniforms.uRadius.value = 5 * renderer.getPixelRatio()
+      renderer.copyFramebufferToTexture(image)
     }
-    uniforms.uRadius.value = 5 * renderer.getPixelRatio()
-    renderer.copyFramebufferToTexture(image)
     island.matrix.copy(world.matrixWorld)
     const clear = renderer.autoClear
     renderer.autoClear = false

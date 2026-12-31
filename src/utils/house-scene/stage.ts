@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 import { WORLD_SCALE } from "./constants"
+import { LITE } from "./lite"
 import type { Chore, SceneOptions, SceneState } from "./types"
 
 const GHOST_OPACITY = 0.16
@@ -79,8 +80,8 @@ export function createStage(canvas: HTMLCanvasElement, frame: HTMLElement, initi
     hopping: false,
     disposed: false,
   }
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
-  renderer.shadowMap.enabled = true
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !LITE })
+  renderer.shadowMap.enabled = !LITE
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
 
