@@ -212,6 +212,16 @@ function changeDevice(kind: DeviceKind) {
             <option value="">{{ t("skin.none") }}</option><option v-for="one in ['plaster', 'wood', 'graphite']" :key="one" :value="one">{{ t(`skin.${one}`) }}</option>
           </select>
         </label>
+        <label class="flex! flex-row! items-center gap-2"><input type="checkbox" class="w-auto!" :checked="!!wall.niche" @change="put(wall!, 'niche', ($event.target as HTMLInputElement).checked ? { depth: 15 } : undefined)">{{ t("field.niche") }}</label>
+        <template v-if="wall.niche">
+          <NumberField :label="t('field.depth')" :model-value="wall.niche.depth" :min="5" :max="40" @update:model-value="(value) => put(wall!, 'niche', { ...wall!.niche!, depth: value })" />
+          <label>{{ t("field.boards") }}<input type="color" :value="wall.niche.color ?? '#35363a'" @change="put(wall!, 'niche', { ...wall!.niche!, color: ($event.target as HTMLInputElement).value })"></label>
+        </template>
+        <label class="flex! flex-row! items-center gap-2"><input type="checkbox" class="w-auto!" :checked="!!wall.frame" @change="put(wall!, 'frame', ($event.target as HTMLInputElement).checked ? { width: 30, depth: 12 } : undefined)">{{ t("field.frame") }}</label>
+        <template v-if="wall.frame">
+          <NumberField :label="t('field.frameWidth')" :model-value="wall.frame.width" :min="10" :max="100" @update:model-value="(value) => put(wall!, 'frame', { ...wall!.frame!, width: value })" />
+          <NumberField :label="t('field.depth')" :model-value="wall.frame.depth" :min="5" :max="40" @update:model-value="(value) => put(wall!, 'frame', { ...wall!.frame!, depth: value })" />
+        </template>
       </template>
       <template v-else-if="opening">
         <h2>{{ t(backDoor ? 'opening.back' : `opening.${opening.kind}`) }}</h2>

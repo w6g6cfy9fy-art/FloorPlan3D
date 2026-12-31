@@ -1,4 +1,5 @@
 import * as THREE from "three"
+import { buildFacade } from "./facade"
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js"
 import { fuse } from "../fuse"
 import { box, ghostable, mat, mesh, type Stage } from "../stage"
@@ -284,6 +285,7 @@ export function createHome(stage: Stage, parts: { season: SeasonLook; windows: W
       }
     }
   }
+  buildFacade(home, skins.plaster)
   const roofs = createRoofs(home, solids, { skins, trim, tiles })
   const fields = roofs.layFields({
     module: (wide, long) => box(long * CM, 0.03, wide * CM),

@@ -17,7 +17,11 @@ export type FloorKind = "oak" | "chevron" | "tile" | "slab" | "concrete"
 export type RoomKind = "hall" | "stairs" | "living" | "dining" | "kitchen" | "pantry" | "bathroom" | "bedroom" | "kid" | "office" | "wardrobe" | "utility" | "garage" | "void"
 
 /** Ściana wzdłuż osi, podana linią przez środek. Na końcach sama wydłuża się o pół grubości, więc narożniki się domykają. */
-export interface WallSpec { id: string; from: Point; to: Point; thick: number; outside?: Skin }
+export interface WallSpec { id: string; from: Point; to: Point; thick: number; outside?: Skin
+  /** Wnęka z deskami obejmująca otwory tej ściany parteru: głębokość w cm i kolor desek. */
+  niche?: { depth: number; color?: string }
+  /** Rama wokół ściany parteru, aż pod dach: szerokość i wysunięcie w cm. */
+  frame?: { width: number; depth: number } }
 
 /**
  * Otwór w ścianie. `at` = odległość od początku ściany (`from`) do początku otworu, `low` i `high` nad podłogą tego piętra.
